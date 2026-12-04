@@ -95,6 +95,10 @@ In case of `J1` I recommend to cut 4pin-row, then 5pin-row, insert both of these
 
 ![example of socket I recommend to use](pictures/photo_2026-11-25_09-53-32.jpg)
 
+And the last single "+5Vsb" cable is the most specific cable. Here you will have to work a little carefully with a soldering iron. For now I use this variant, that I'll explain further. If you have any ideas or options on how to make this easier and more reliable, you can describe your suggestions in "Issues".
+
+First, you take a regular DuPont cable, male-male or male-female (it doesn't matter, we'll only need the male end anyway), you should definitely have these for breadboards. Cut off one end so that the male connector remains on the other side. Strip the cut end. Find another cable, a little thicker, approximately the right length. I usually use cables from old ATX power supplies (that's somewhere 20-18 AWG or 0,82 mm²-0,52 mm², something like this). Сlean it a little on one side in order to solder it with the previous DuPont wire. Don't forget to use heat shrink to insulate what you soldered. Strip the other end much more, about 3 cm or so, and twist it into a pancake-like shape. Then solder it all generously, using a generous amount of solder. Don't forget to clean off any flux from anything you soldered. The final piece should be large enough to fit into the space above where the purple +5VSB cable (pin 9 in the connector) enters and connect to the metal part of the connector inside, allowing us to draw some of the power we need from there. The currents are negligible, so a high-quality connection isn't necessary—it just needs to be stable. For the rest of the steps, an extra pair of hands is a good idea. After inserting the cable into the hole, it's a good idea to somehow verify that the connection is stable. I recommend checking the voltage at the cable output with a multimeter. Once you've verified that there's voltage at the output, you need to secure the cable. For this, I use standard electrical tape and wrap it around the cables so as not to damage the connection but still secure it (if you have any ideas for what could be used instead, please share your suggestions Issues. I was thinking about designing some kind of small clothespin and printing it on a 3D printer, but so far I haven’t come up with anything for this that would be universal and reliable. I'll probably think about this in the future and add to it.) **To add pinctures later**
+
 Connector `J1` (2x5, 9 pins used) repeats the pin order of the standard 9-pin front-panel header of a motherboard:
 
 | J1 pin | Signal | Used for |
@@ -121,6 +125,18 @@ Flashing connector `J2`:
 | 4 | +3.3V |
 
 Jumper `JP1` ("Prog") pulls GPIO0 to ground. Close it **before** power-up to start the ESP in flash mode, and remove it after flashing.
+
+## Сasing 
+
+![1](pictures/Screenshot_2026-12-04_110136.png)
+
+![2](pictures/Screenshot_2026-12-04_110205.png)
+
+![3](pictures/Screenshot_2026_12-04_110622.png)
+
+Very simple case for mounting inside the PC.
+
+The bottom has space for gluing round neodymium magnets. There are also holes for screwing the board to the case with two M3 bolts. Considering I suspect the board will likely never be removed from the case again, there's no need to solder any spacers. The cover is currently secured with special inserts to prevent it from moving, but I recommend using a simple rubber band to keep it in place for now. Alternatively, if you're confident nothing will accidentally come into contact with the board (which is likely), you can omit the cover altogether.
 
 ## Firmware (`esptopc_poweron_remote.ino`)
 

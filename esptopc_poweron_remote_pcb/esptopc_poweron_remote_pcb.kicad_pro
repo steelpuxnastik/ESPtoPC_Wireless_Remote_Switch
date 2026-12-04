@@ -543,7 +543,7 @@
       "netlist": "",
       "plot": "out/",
       "specctra_dsn": "",
-      "step": "",
+      "step": "esptopc_poweron_remote_pcb.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
